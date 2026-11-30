@@ -1,0 +1,79 @@
+# zigbee-rs hub
+
+The [zigbee-rs hub](https://github.com/faronov/zigbee-rs-hub) as a Home
+Assistant add-on: a Zigbee coordinator with its own web UI (in the
+sidebar), the API of the
+[zigbee-rs hub integration](https://github.com/faronov/ha-zigbee-rs-hub),
+a Zigbee2MQTT-compatible MQTT bridge, automations that run on the hub,
+the device catalog, network backups and Zigbee device firmware updates.
+It is the same hub as on the ESP32 boards, running in this add-on with a
+USB radio or a radio on the network.
+
+This add-on is **experimental**. Use a spare radio or back up your network
+first; do not point it at a radio another Zigbee system (ZHA,
+Zigbee2MQTT) is using.
+
+## Pick the radio
+
+| Radio | Serial port / Network radio | Radio firmware | Flow control |
+|---|---|---|---|
+| SONOFF ZBDongle-E (EFR32MG21) | its `/dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_…` | `ezsp` (or `auto`) | `xonxoff` |
+| SMLIGHT SLZB-06M, SLZB-06MG24 (EFR32, Ethernet) | Network radio `tcp://slzb-06m.local:6638` (its IP address works too) | `ezsp` (or `auto`) | — |
+| Other EmberZNet bridges (XZG/ZigStar, ESPHome `stream_server`) | Network radio `tcp://HOST:6638` | `ezsp` | — |
+| A board with the zigbee-rs NCP (EFR32MG24) | its serial port | `zrhp` (or `auto`) | `none` |
+| SONOFF ZBDongle-P, SMLIGHT SLZB-06 (CC2652P), HamGeek HMG-01 Plus | — | Z-Stack: **not supported yet** | — |
+
+- **Serial port**: pick the adapter in the list (prefer the
+  `/dev/serial/by-id/…` entry: it does not change when adapters are
+  plugged in another order). The rate is 115200 for the adapters above.
+- **Network radio**: `tcp://HOST:PORT`. The bridge serves one client: stop
+  Zigbee2MQTT, ZHA or anything else that uses it. Prefer an Ethernet
+  bridge to a Wi-Fi one. There is no hardware reset over the network.
+- **Radio firmware** `auto` asks the radio which protocol it speaks
+  (nothing is written to it) and remembers the answer. EmberZNet must be
+  7.4 or newer (EZSP 13+): update older firmware with the vendor's flasher
+  (for the ZBDongle-E: the SONOFF Dongle Flasher or the Silicon Labs
+  firmware from the Home Assistant ZHA documentation).
+- The HamGeek HMG-01 Plus and the SLZB-06 carry a TI CC2652P with
+  Z-Stack: they need the ZNP backend, which is in progress
+  (`tcp://HOST:6638`, Radio firmware `znp` once it is released).
+
+## First start
+
+1. Fill in the radio and start the add-on. Its log shows the radio it
+   found and, at the very first start, the hub's API token.
+2. **Open Web UI** (or the sidebar's *Zigbee*): the hub's own page, without
+   a token (Home Assistant signed you in). Form a network there, or
+   restore a backup (Settings), or import a Zigbee2MQTT/ZHA network.
+3. **The integration**: install
+   [zigbee-rs hub](https://github.com/faronov/ha-zigbee-rs-hub) through
+   HACS. The add-on announces the hub to Home Assistant (discovery), which
+   may list it under Settings › Devices & services › Discovered. Set it up
+   with the host the add-on's log names (`hub announced as
+   <host>:8080`, e.g. `a0d7b954-zigbee-rs-hub`), port `8080` and the token
+   from the log (or the one you set in the configuration).
+
+## Network access
+
+Port 8080 serves the web UI and the API to other clients on your network
+(the MQTT bridge, `hubctl`, a browser). They need the token. Disable the
+port in the add-on's Network settings if only Home Assistant should reach
+the hub.
+
+## Data and backups
+
+The hub keeps its network (with its keys), devices and settings in the
+add-on's `/data`, which Home Assistant's backups include. The hub's own
+network backup (web UI: Settings › Backup, or the integration's
+`zigbee_rs_hub.backup`) is the one to restore on another hub or radio.
+
+## Updates
+
+The add-on's version is the hub's version: Home Assistant offers the
+update when a new hub release is out. The radio's firmware is not updated
+by the add-on.
+
+## Support
+
+[Issues](https://github.com/faronov/zigbee-rs-hub/issues) ·
+[the Linux hub's documentation](https://github.com/faronov/zigbee-rs-hub/blob/main/docs/linux.md)

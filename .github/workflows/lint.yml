@@ -1,0 +1,28 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  addon:
+    name: Add-on configuration (frenck/action-addon-linter)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        path: [zigbee_rs_hub]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: frenck/action-addon-linter@v2
+        with:
+          path: "./${{ matrix.path }}"
+  yaml:
+    name: YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: yamllint
+        run: |
+          yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .

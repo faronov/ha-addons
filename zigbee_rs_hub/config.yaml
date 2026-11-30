@@ -1,0 +1,52 @@
+name: zigbee-rs hub
+# The image of the zigbee-rs-hub release with this version
+# (ghcr.io/faronov/zigbee-rs-hub:<version>, built by the hub's release
+# workflow on the tag hub-v<version>).
+version: "0.5.0"
+slug: zigbee_rs_hub
+description: Zigbee coordinator with its own web UI, the zigbee-rs hub integration's API and a Zigbee2MQTT-compatible MQTT bridge
+url: https://github.com/faronov/ha-addons/tree/main/zigbee_rs_hub
+arch:
+  - aarch64
+  - amd64
+  - armv7
+image: ghcr.io/faronov/zigbee-rs-hub
+stage: experimental
+startup: services
+boot: auto
+# Every serial port of the host, /dev/serial/by-id/ included.
+uart: true
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: Web UI and WebSocket API for the network (Home Assistant itself does not need it)
+ingress: true
+ingress_port: 8080
+panel_icon: mdi:zigbee
+panel_title: Zigbee
+panel_admin: true
+homeassistant_api: false
+hassio_api: false
+discovery:
+  - zigbee_rs_hub
+environment:
+  ZRH_CONFIG: /data/options.json
+  ZRH_DATA_DIR: /data
+  ZRH_TRUSTED_PROXY: 172.30.32.2
+options:
+  radio: ""
+  backend: auto
+  baud: 115200
+  flow: none
+  reset: none
+  log_level: info
+schema:
+  serial_port: device(subsystem=tty)?
+  radio: str?
+  backend: list(auto|ezsp|zrhp)
+  baud: list(57600|115200|230400|460800|921600)
+  flow: list(none|rtscts|xonxoff)
+  reset: list(none|dtr-rts)
+  token: password?
+  ota_store_mb: int(0,64)?
+  log_level: list(error|warn|info|debug|trace)

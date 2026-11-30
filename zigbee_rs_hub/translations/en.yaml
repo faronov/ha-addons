@@ -1,0 +1,48 @@
+configuration:
+  serial_port:
+    name: Serial port
+    description: >-
+      The radio on a USB port (SONOFF ZBDongle-E, an EFR32 board). Leave it
+      empty for a network radio and fill in "Network radio" instead.
+  radio:
+    name: Network radio
+    description: >-
+      A radio behind a serial-over-TCP bridge, tcp://HOST:PORT (SLZB-06M,
+      XZG/ZigStar, ESPHome stream_server; port 6638 by default). It wins over
+      the serial port when both are set.
+  backend:
+    name: Radio firmware
+    description: >-
+      auto asks the radio. ezsp: EmberZNet (Silicon Labs EFR32, EZSP 13 or
+      newer). zrhp: the zigbee-rs NCP. Z-Stack (TI CC2652) radios are not
+      supported yet.
+  baud:
+    name: Serial rate
+    description: >-
+      The radio's UART rate (115200 for most adapters). For a network radio:
+      the bridge's rate, which only the zigbee-rs NCP uses.
+  flow:
+    name: Flow control
+    description: >-
+      none, rtscts (hardware) or xonxoff (software; EmberZNet only, the
+      SONOFF ZBDongle-E's images use it).
+  reset:
+    name: Reset line
+    description: >-
+      dtr-rts resets the radio through DTR/RTS (the SONOFF ZBDongle-E and -P);
+      not with rtscts, not for a network radio.
+  token:
+    name: API token
+    description: >-
+      The token clients on the network authenticate with. Empty: the hub
+      generates one (in its log at the first start) and the web UI can
+      rotate it.
+  ota_store_mb:
+    name: OTA image store (MiB)
+    description: >-
+      Space for Zigbee device firmware images (default 4; 0: streamed images
+      only).
+  log_level:
+    name: Log level
+network:
+  8080/tcp: Web UI and WebSocket API for clients on the network (the integration inside Home Assistant reaches the add-on without it)
