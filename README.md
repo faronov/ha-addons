@@ -18,6 +18,11 @@ hub release 0.5.0**: until that tag is published the image does not exist
 and the add-on cannot be installed. A new hub release: raise `version` in
 `zigbee_rs_hub/config.yaml` and add its `CHANGELOG.md` entry.
 
+## Architectures
+
+`amd64` and `aarch64` (Home Assistant dropped 32-bit ARM in 2025.12). The
+image also has `linux/arm/v7` for plain Docker on 32-bit Raspberry Pi OS.
+
 ## License
 
 MIT or Apache-2.0, as the hub.

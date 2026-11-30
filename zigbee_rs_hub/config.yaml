@@ -9,11 +9,9 @@ url: https://github.com/faronov/ha-addons/tree/main/zigbee_rs_hub
 arch:
   - aarch64
   - amd64
-  - armv7
 image: ghcr.io/faronov/zigbee-rs-hub
 stage: experimental
 startup: services
-boot: auto
 # Every serial port of the host, /dev/serial/by-id/ included.
 uart: true
 ports:
@@ -24,9 +22,6 @@ ingress: true
 ingress_port: 8080
 panel_icon: mdi:zigbee
 panel_title: Zigbee
-panel_admin: true
-homeassistant_api: false
-hassio_api: false
 discovery:
   - zigbee_rs_hub
 environment:
