@@ -47,11 +47,13 @@ Zigbee2MQTT) is using.
    restore a backup (Settings), or import a Zigbee2MQTT/ZHA network.
 3. **The integration**: install
    [zigbee-rs hub](https://github.com/faronov/ha-zigbee-rs-hub) through
-   HACS. The add-on announces the hub to Home Assistant (discovery), which
-   may list it under Settings › Devices & services › Discovered. Set it up
-   with the host the add-on's log names (`hub announced as
-   <host>:8080`, e.g. `a0d7b954-zigbee-rs-hub`), port `8080` and the token
-   from the log (or the one you set in the configuration).
+   HACS. The add-on announces the hub to Home Assistant (discovery):
+   Settings › Devices & services lists it under Discovered, and adding it
+   takes a confirmation only (an integration with discovery support,
+   faronov/ha-zigbee-rs-hub#7). With an older integration, add it by hand:
+   the host the add-on's log names (`hub announced as <host>:8080`, e.g.
+   `a0d7b954-zigbee-rs-hub`), port `8080` and the token from the log (or
+   the one you set in the configuration).
 
 ## Network access
 
