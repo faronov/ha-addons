@@ -42,6 +42,12 @@ configuration:
     description: >-
       Space for Zigbee device firmware images (default 4; 0: streamed images
       only).
+  exit_on_radio_loss:
+    name: Stop when the radio is lost (s)
+    description: >-
+      Seconds a USB radio may stay unplugged before the add-on stops with an
+      error (default 60; the Watchdog starts it again). 0: never, the hub
+      waits for the radio.
   log_level:
     name: Log level
 network:

@@ -44,4 +44,5 @@ schema:
   reset: list(none|dtr-rts)
   token: password?
   ota_store_mb: int(0,64)?
+  exit_on_radio_loss: int(0,86400)?
   log_level: list(error|warn|info|debug|trace)
