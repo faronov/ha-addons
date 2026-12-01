@@ -38,10 +38,11 @@ options:
 schema:
   serial_port: device(subsystem=tty)?
   radio: str?
-  backend: list(auto|ezsp|zrhp)
+  backend: list(auto|ezsp|zrhp|znp)
   baud: list(57600|115200|230400|460800|921600)
   flow: list(none|rtscts|xonxoff)
   reset: list(none|dtr-rts)
   token: password?
   ota_store_mb: int(0,64)?
+  exit_on_radio_loss: int(0,86400)?
   log_level: list(error|warn|info|debug|trace)

@@ -13,30 +13,51 @@ This add-on is **experimental**. Use a spare radio or back up your network
 first; do not point it at a radio another Zigbee system (ZHA,
 Zigbee2MQTT) is using.
 
+It is available from hub 0.5.0, the first hub release with the Linux hub:
+the add-on runs that release's image
+(`ghcr.io/faronov/zigbee-rs-hub:0.5.0`) and installs once it is out.
+
 ## Pick the radio
 
 | Radio | Serial port / Network radio | Radio firmware | Flow control |
 |---|---|---|---|
 | SONOFF ZBDongle-E (EFR32MG21) | its `/dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_…` | `ezsp` (or `auto`) | `xonxoff` |
-| SMLIGHT SLZB-06M, SLZB-06MG24 (EFR32, Ethernet) | Network radio `tcp://slzb-06m.local:6638` (its IP address works too) | `ezsp` (or `auto`) | — |
+| SMLIGHT SLZB-06M, SLZB-06MG24 (EFR32, Ethernet) | Network radio `tcp://192.168.1.30:6638` (the bridge's IP address) | `ezsp` (or `auto`) | — |
 | Other EmberZNet bridges (XZG/ZigStar, ESPHome `stream_server`) | Network radio `tcp://HOST:6638` | `ezsp` | — |
 | A board with the zigbee-rs NCP (EFR32MG24) | its serial port | `zrhp` (or `auto`) | `none` |
-| SONOFF ZBDongle-P, SMLIGHT SLZB-06 (CC2652P), HamGeek HMG-01 Plus | — | Z-Stack: **not supported yet** | — |
+| SONOFF ZBDongle-P (CC2652P, Z-Stack 3.x.0 coordinator) | its `/dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_…` | `znp` (set it; **experimental**), Reset line `dtr-rts` | `none` |
+| SMLIGHT SLZB-06 (CC2652P), HamGeek HMG-01 Plus (Z-Stack behind a TCP bridge) | — | Z-Stack over the network: **not supported yet** | — |
 
 - **Serial port**: pick the adapter in the list (prefer the
   `/dev/serial/by-id/…` entry: it does not change when adapters are
   plugged in another order). The rate is 115200 for the adapters above.
-- **Network radio**: `tcp://HOST:PORT`. The bridge serves one client: stop
-  Zigbee2MQTT, ZHA or anything else that uses it. Prefer an Ethernet
-  bridge to a Wi-Fi one. There is no hardware reset over the network.
+- **Network radio**: `tcp://HOST:PORT`, best with the bridge's IP address
+  (a DHCP reservation in your router keeps it). A `.local` name
+  (`tcp://slzb-06m.local:6638`) works only when Home Assistant's DNS
+  resolves it (Home Assistant OS asks the host's multicast DNS); the
+  add-on's own multicast query does not reach your network. The bridge
+  serves one client: stop Zigbee2MQTT, ZHA or anything else that uses it.
+  Prefer an Ethernet bridge to a Wi-Fi one. There is no hardware reset
+  over the network.
 - **Radio firmware** `auto` asks the radio which protocol it speaks
   (nothing is written to it) and remembers the answer. EmberZNet must be
   7.4 or newer (EZSP 13+): update older firmware with the vendor's flasher
   (for the ZBDongle-E: the SONOFF Dongle Flasher or the Silicon Labs
-  firmware from the Home Assistant ZHA documentation).
+  firmware from the Home Assistant ZHA documentation). `auto` does not ask
+  for Z-Stack: a TI stick needs Radio firmware `znp` (and Reset line
+  `dtr-rts`, which resets it into its application). The ZNP backend is
+  experimental: it has run on one ZBDongle-P.
 - The HamGeek HMG-01 Plus and the SLZB-06 carry a TI CC2652P with
-  Z-Stack: they need the ZNP backend, which is in progress
-  (`tcp://HOST:6638`, Radio firmware `znp` once it is released).
+  Z-Stack behind a TCP bridge: Z-Stack over the network is not supported
+  yet.
+- **A network radio** runs as on the zigbee-rs hub boards: it reconnects
+  by itself, and the hub warns (the web UI's Settings › Diagnostics) when
+  the bridge ends every connection at once: another client (Zigbee2MQTT,
+  ZHA, a second hub) holds its only slot.
+- **A radio with another network** (one Zigbee2MQTT or ZHA formed) does
+  not get the hub's records: devices, automations and settings stay as
+  they are, read-only, until you restore the hub's network onto it or
+  take its network over (Settings › Migrate in the web UI).
 
 ## First start
 
@@ -54,6 +75,15 @@ Zigbee2MQTT) is using.
    the host the add-on's log names (`hub announced as <host>:8080`, e.g.
    `a0d7b954-zigbee-rs-hub`), port `8080` and the token from the log (or
    the one you set in the configuration).
+
+## A radio unplugged
+
+The hub opens a USB radio again when it is plugged back in, and goes on.
+If it stays away for 60 seconds (option `exit_on_radio_loss`; 0: never),
+the add-on stops with an error: turn on the add-on's **Watchdog** to have
+Home Assistant start it again, which also picks up a radio that came back
+as another device. A network radio is reconnected for as long as it
+takes.
 
 ## Network access
 
