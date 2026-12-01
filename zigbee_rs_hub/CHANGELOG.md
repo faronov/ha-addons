@@ -7,4 +7,7 @@
   USB and network radios (EmberZNet, zigbee-rs NCP), the web UI through
   ingress, discovery for the integration. A USB radio unplugged is opened
   again; lost for `exit_on_radio_loss` seconds (60) the add-on stops with
-  an error for the Watchdog to start it again.
+  an error for the Watchdog to start it again. A network radio runs as on
+  the hub boards (reconnects, the busy-bridge warning). Radio firmware
+  `znp`: a TI Z-Stack stick on a serial port (experimental). Crash
+  reports of the hub (a Rust panic) reach the integration's repair issues.

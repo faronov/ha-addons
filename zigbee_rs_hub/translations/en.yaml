@@ -13,9 +13,10 @@ configuration:
   backend:
     name: Radio firmware
     description: >-
-      auto asks the radio. ezsp: EmberZNet (Silicon Labs EFR32, EZSP 13 or
-      newer). zrhp: the zigbee-rs NCP. Z-Stack (TI CC2652) radios are not
-      supported yet.
+      auto asks the radio (EmberZNet or zigbee-rs). ezsp: EmberZNet (Silicon
+      Labs EFR32, EZSP 13 or newer). zrhp: the zigbee-rs NCP. znp: a TI
+      Z-Stack 3.x.0 stick on a serial port (SONOFF ZBDongle-P; experimental,
+      never chosen by auto, not over the network).
   baud:
     name: Serial rate
     description: >-

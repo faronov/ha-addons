@@ -38,7 +38,7 @@ options:
 schema:
   serial_port: device(subsystem=tty)?
   radio: str?
-  backend: list(auto|ezsp|zrhp)
+  backend: list(auto|ezsp|zrhp|znp)
   baud: list(57600|115200|230400|460800|921600)
   flow: list(none|rtscts|xonxoff)
   reset: list(none|dtr-rts)

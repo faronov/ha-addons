@@ -25,7 +25,8 @@ the add-on runs that release's image
 | SMLIGHT SLZB-06M, SLZB-06MG24 (EFR32, Ethernet) | Network radio `tcp://192.168.1.30:6638` (the bridge's IP address) | `ezsp` (or `auto`) | — |
 | Other EmberZNet bridges (XZG/ZigStar, ESPHome `stream_server`) | Network radio `tcp://HOST:6638` | `ezsp` | — |
 | A board with the zigbee-rs NCP (EFR32MG24) | its serial port | `zrhp` (or `auto`) | `none` |
-| SONOFF ZBDongle-P, SMLIGHT SLZB-06 (CC2652P), HamGeek HMG-01 Plus | — | Z-Stack: **not supported yet** | — |
+| SONOFF ZBDongle-P (CC2652P, Z-Stack 3.x.0 coordinator) | its `/dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_…` | `znp` (set it; **experimental**), Reset line `dtr-rts` | `none` |
+| SMLIGHT SLZB-06 (CC2652P), HamGeek HMG-01 Plus (Z-Stack behind a TCP bridge) | — | Z-Stack over the network: **not supported yet** | — |
 
 - **Serial port**: pick the adapter in the list (prefer the
   `/dev/serial/by-id/…` entry: it does not change when adapters are
@@ -42,10 +43,21 @@ the add-on runs that release's image
   (nothing is written to it) and remembers the answer. EmberZNet must be
   7.4 or newer (EZSP 13+): update older firmware with the vendor's flasher
   (for the ZBDongle-E: the SONOFF Dongle Flasher or the Silicon Labs
-  firmware from the Home Assistant ZHA documentation).
+  firmware from the Home Assistant ZHA documentation). `auto` does not ask
+  for Z-Stack: a TI stick needs Radio firmware `znp` (and Reset line
+  `dtr-rts`, which resets it into its application). The ZNP backend is
+  experimental: it has run on one ZBDongle-P.
 - The HamGeek HMG-01 Plus and the SLZB-06 carry a TI CC2652P with
-  Z-Stack: they need the ZNP backend, which is in progress
-  (`tcp://HOST:6638`, Radio firmware `znp` once it is released).
+  Z-Stack behind a TCP bridge: Z-Stack over the network is not supported
+  yet.
+- **A network radio** runs as on the zigbee-rs hub boards: it reconnects
+  by itself, and the hub warns (the web UI's Settings › Diagnostics) when
+  the bridge ends every connection at once: another client (Zigbee2MQTT,
+  ZHA, a second hub) holds its only slot.
+- **A radio with another network** (one Zigbee2MQTT or ZHA formed) does
+  not get the hub's records: devices, automations and settings stay as
+  they are, read-only, until you restore the hub's network onto it or
+  take its network over (Settings › Migrate in the web UI).
 
 ## First start
 
