@@ -9,5 +9,6 @@
   again; lost for `exit_on_radio_loss` seconds (60) the add-on stops with
   an error for the Watchdog to start it again. A network radio runs as on
   the hub boards (reconnects, the busy-bridge warning). Radio firmware
-  `znp`: a TI Z-Stack stick on a serial port (experimental). Crash
+  `znp`: TI Z-Stack 3.x.0 on a USB stick or a network radio (SLZB-06,
+  UZG-01 with Z-Stack; experimental), also found by `auto`. Crash
   reports of the hub (a Rust panic) reach the integration's repair issues.
