@@ -13,9 +13,9 @@ This add-on is **experimental**. Use a spare radio or back up your network
 first; do not point it at a radio another Zigbee system (ZHA,
 Zigbee2MQTT) is using.
 
-It is available from hub 0.5.0, the first hub release with the Linux hub:
-the add-on runs that release's image
-(`ghcr.io/faronov/zigbee-rs-hub:0.5.0`) and installs once it is out.
+It runs the image of the hub release with its version
+(`ghcr.io/faronov/zigbee-rs-hub:0.5.0` for the add-on 0.5.0; hub 0.5.0 is
+the first release with the Linux hub).
 
 ## Pick the radio
 
@@ -70,8 +70,8 @@ the add-on runs that release's image
    [zigbee-rs hub](https://github.com/faronov/ha-zigbee-rs-hub) through
    HACS. The add-on announces the hub to Home Assistant (discovery):
    Settings › Devices & services lists it under Discovered, and adding it
-   takes a confirmation only (an integration with discovery support,
-   faronov/ha-zigbee-rs-hub#7). With an older integration, add it by hand:
+   takes a confirmation only (integration 0.10.0 or newer). With an older
+   integration, add it by hand:
    the host the add-on's log names (`hub announced as <host>:8080`, e.g.
    `a0d7b954-zigbee-rs-hub`), port `8080` and the token from the log (or
    the one you set in the configuration).
