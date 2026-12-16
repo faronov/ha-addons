@@ -15,9 +15,28 @@ jobs:
         path: [zigbee_rs_hub]
     steps:
       - uses: actions/checkout@v4
-      - uses: frenck/action-addon-linter@v2
+      # frenck/action-addon-linter v2, run without its container: the
+      # action builds an image FROM python:3.14-alpine, pulled from Docker
+      # Hub and so subject to its anonymous rate limits. Same linter
+      # (lint.py at the v2 tag's commit, its pinned requirements and
+      # schemas), on the runner's Python.
+      - uses: actions/checkout@v4
         with:
-          path: "./${{ matrix.path }}"
+          repository: frenck/action-addon-linter
+          ref: 479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2
+          path: .addon-linter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Lint the add-on configuration
+        env:
+          INPUT_PATH: "./${{ matrix.path }}"
+          INPUT_COMMUNITY: "false"
+        run: |
+          pip install --quiet --no-cache-dir --prefer-binary -r .addon-linter/src/requirements.txt
+          # lint.py reads its schemas from /, where its image has them.
+          sudo cp .addon-linter/src/config.schema.json .addon-linter/src/build.schema.json /
+          python3 .addon-linter/src/lint.py
   yaml:
     name: YAML
     runs-on: ubuntu-latest
