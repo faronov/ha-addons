@@ -87,10 +87,30 @@ takes.
 
 ## Network access
 
-Port 8080 serves the web UI and the API to other clients on your network
-(the MQTT bridge, `hubctl`, a browser). They need the token. Disable the
-port in the add-on's Network settings if only Home Assistant should reach
-the hub.
+The add-on runs on the host's network (for the Matter bridge). Port 8080
+of the host serves the web UI and the API to other clients on your
+network (the MQTT bridge, `hubctl`, a browser); they need the token. Port
+8080 must be free on the host.
+
+## Matter
+
+The hub's Matter bridge puts its Zigbee devices into Matter controllers
+(Home Assistant's Matter integration, Apple Home, Google Home) as
+bridged devices; it is on by default (option `matter`; needs a hub
+release with the bridge, after 0.7.1). It is **experimental** and uses
+test certificates:
+
+1. Home Assistant: Settings › Apps › Matter Server › Configuration, turn
+   on `enable_test_net_dcl`, save and restart the Matter Server.
+2. The hub's web UI: Settings › Matter shows the pairing code and the QR
+   code ("Open pairing" opens it again for 15 minutes).
+3. Settings › Devices & services › Add integration › Matter › "No, it's
+   new", and the code.
+
+It uses UDP 5540 (option `matter_port`) and mDNS on 5353 next to the
+host's own; the host needs IPv6 on the LAN (link-local is enough).
+"Reset Matter…" in the web UI removes every controller; Zigbee stays.
+[More](https://github.com/faronov/zigbee-rs-hub/blob/main/docs/matter-bridge.md).
 
 ## Data and backups
 

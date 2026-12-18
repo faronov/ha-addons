@@ -14,10 +14,11 @@ stage: experimental
 startup: services
 # Every serial port of the host, /dev/serial/by-id/ included.
 uart: true
-ports:
-  8080/tcp: 8080
-ports_description:
-  8080/tcp: Web UI and WebSocket API for the network (Home Assistant itself does not need it)
+# The host's network: the hub's Matter bridge (UDP 5540, mDNS on 5353)
+# is found and reached by multicast and IPv6 link-local addresses, which
+# do not cross the Supervisor's bridge network. The web UI and the API
+# listen on the host's port 8080 (the hub's `port`).
+host_network: true
 ingress: true
 ingress_port: 8080
 panel_icon: mdi:zigbee
@@ -45,4 +46,7 @@ schema:
   token: password?
   ota_store_mb: int(0,64)?
   exit_on_radio_loss: int(0,86400)?
+  matter: bool?
+  matter_port: port?
+  matter_interface: str?
   log_level: list(error|warn|info|debug|trace)
