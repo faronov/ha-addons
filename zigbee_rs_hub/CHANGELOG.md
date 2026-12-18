@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- The add-on runs on the host's network (`host_network`) for the hub's
+  Matter bridge (UDP 5540, mDNS): the web UI and the API are on the
+  host's port 8080, option `port` (the port mapping and its Network
+  setting are gone); ingress uses a port the Supervisor assigns
+  (`ingress_port: 0`), which the hub listens on as well.
+- Options `matter`, `matter_port`, `matter_interface` for the Matter
+  bridge of the Linux hub (with a hub release that has it, after 0.7.1).
+
 ## 0.5.0 (2026-12-03)
 
 - First version: zigbee-rs-hub for Linux 0.5.0 (the image
