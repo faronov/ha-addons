@@ -69,3 +69,10 @@ configuration:
       Empty: the best LAN interface.
   log_level:
     name: Log level
+  port:
+    name: Port
+    description: >-
+      The host's TCP port of the web UI and the API for clients on the
+      network (default 8080; the integration's port). Change it when
+      another program on the host uses 8080. Home Assistant's sidebar
+      (ingress) does not depend on it.

@@ -17,10 +17,12 @@ uart: true
 # The host's network: the hub's Matter bridge (UDP 5540, mDNS on 5353)
 # is found and reached by multicast and IPv6 link-local addresses, which
 # do not cross the Supervisor's bridge network. The web UI and the API
-# listen on the host's port 8080 (the hub's `port`).
+# for the network listen on the host's port `port` (option, 8080).
 host_network: true
 ingress: true
-ingress_port: 8080
+# 0: a free port the Supervisor assigns; the hub listens on it too
+# (/addons/self/info ingress_port), so ingress follows any `port`.
+ingress_port: 0
 panel_icon: mdi:zigbee
 panel_title: Zigbee
 discovery:
@@ -36,6 +38,7 @@ options:
   flow: none
   reset: none
   log_level: info
+  port: 8080
 schema:
   serial_port: device(subsystem=tty)?
   radio: str?
@@ -50,3 +53,4 @@ schema:
   matter_port: port?
   matter_interface: str?
   log_level: list(error|warn|info|debug|trace)
+  port: port

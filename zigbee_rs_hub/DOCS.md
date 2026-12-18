@@ -87,10 +87,13 @@ takes.
 
 ## Network access
 
-The add-on runs on the host's network (for the Matter bridge). Port 8080
-of the host serves the web UI and the API to other clients on your
-network (the MQTT bridge, `hubctl`, a browser); they need the token. Port
-8080 must be free on the host.
+The add-on runs on the host's network (for the Matter bridge). The host's
+port 8080 (option `port`) serves the web UI and the API to other clients
+on your network (the MQTT bridge, `hubctl`, a browser, the integration);
+they need the token. If another program on the host uses 8080, set
+`port` to a free one (and use it when adding the integration by hand).
+The sidebar (ingress) works on any `port`: the Supervisor gives it a
+port of its own, on which the hub listens too.
 
 ## Matter
 
