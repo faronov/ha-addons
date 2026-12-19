@@ -2,7 +2,7 @@ name: zigbee-rs hub
 # The image of the zigbee-rs-hub release with this version
 # (ghcr.io/faronov/zigbee-rs-hub:<version>, built by the hub's release
 # workflow on the tag hub-v<version>).
-version: "0.5.0"
+version: "0.7.2"
 slug: zigbee_rs_hub
 description: Zigbee coordinator with its own web UI, the zigbee-rs hub integration's API and a Zigbee2MQTT-compatible MQTT bridge
 url: https://github.com/faronov/ha-addons/tree/main/zigbee_rs_hub
@@ -14,12 +14,15 @@ stage: experimental
 startup: services
 # Every serial port of the host, /dev/serial/by-id/ included.
 uart: true
-ports:
-  8080/tcp: 8080
-ports_description:
-  8080/tcp: Web UI and WebSocket API for the network (Home Assistant itself does not need it)
+# The host's network: the hub's Matter bridge (UDP 5540, mDNS on 5353)
+# is found and reached by multicast and IPv6 link-local addresses, which
+# do not cross the Supervisor's bridge network. The web UI and the API
+# for the network listen on the host's port `port` (option, 8080).
+host_network: true
 ingress: true
-ingress_port: 8080
+# 0: a free port the Supervisor assigns; the hub listens on it too
+# (/addons/self/info ingress_port), so ingress follows any `port`.
+ingress_port: 0
 panel_icon: mdi:zigbee
 panel_title: Zigbee
 discovery:
@@ -35,6 +38,7 @@ options:
   flow: none
   reset: none
   log_level: info
+  port: 8080
 schema:
   serial_port: device(subsystem=tty)?
   radio: str?
@@ -45,4 +49,8 @@ schema:
   token: password?
   ota_store_mb: int(0,64)?
   exit_on_radio_loss: int(0,86400)?
+  matter: bool?
+  matter_port: port?
+  matter_interface: str?
   log_level: list(error|warn|info|debug|trace)
+  port: port

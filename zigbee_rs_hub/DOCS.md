@@ -14,8 +14,9 @@ first; do not point it at a radio another Zigbee system (ZHA,
 Zigbee2MQTT) is using.
 
 It runs the image of the hub release with its version
-(`ghcr.io/faronov/zigbee-rs-hub:0.5.0` for the add-on 0.5.0; hub 0.5.0 is
-the first release with the Linux hub).
+(`ghcr.io/faronov/zigbee-rs-hub:0.7.2` for the add-on 0.7.2; hub 0.5.0 is
+the first release with the Linux hub, 0.7.2 the first with its Matter
+bridge).
 
 ## Pick the radio
 
@@ -87,10 +88,33 @@ takes.
 
 ## Network access
 
-Port 8080 serves the web UI and the API to other clients on your network
-(the MQTT bridge, `hubctl`, a browser). They need the token. Disable the
-port in the add-on's Network settings if only Home Assistant should reach
-the hub.
+The add-on runs on the host's network (for the Matter bridge). The host's
+port 8080 (option `port`) serves the web UI and the API to other clients
+on your network (the MQTT bridge, `hubctl`, a browser, the integration);
+they need the token. If another program on the host uses 8080, set
+`port` to a free one (and use it when adding the integration by hand).
+The sidebar (ingress) works on any `port`: the Supervisor gives it a
+port of its own, on which the hub listens too.
+
+## Matter
+
+The hub's Matter bridge puts its Zigbee devices into Matter controllers
+(Home Assistant's Matter integration, Apple Home, Google Home) as
+bridged devices; it is on by default (option `matter`; needs a hub
+release with the bridge, after 0.7.1). It is **experimental** and uses
+test certificates:
+
+1. Home Assistant: Settings › Apps › Matter Server › Configuration, turn
+   on `enable_test_net_dcl`, save and restart the Matter Server.
+2. The hub's web UI: Settings › Matter shows the pairing code and the QR
+   code ("Open pairing" opens it again for 15 minutes).
+3. Settings › Devices & services › Add integration › Matter › "No, it's
+   new", and the code.
+
+It uses UDP 5540 (option `matter_port`) and mDNS on 5353 next to the
+host's own; the host needs IPv6 on the LAN (link-local is enough).
+"Reset Matter…" in the web UI removes every controller; Zigbee stays.
+[More](https://github.com/faronov/zigbee-rs-hub/blob/main/docs/matter-bridge.md).
 
 ## Data and backups
 
