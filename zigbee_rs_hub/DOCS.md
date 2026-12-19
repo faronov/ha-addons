@@ -14,8 +14,9 @@ first; do not point it at a radio another Zigbee system (ZHA,
 Zigbee2MQTT) is using.
 
 It runs the image of the hub release with its version
-(`ghcr.io/faronov/zigbee-rs-hub:0.5.0` for the add-on 0.5.0; hub 0.5.0 is
-the first release with the Linux hub).
+(`ghcr.io/faronov/zigbee-rs-hub:0.7.2` for the add-on 0.7.2; hub 0.5.0 is
+the first release with the Linux hub, 0.7.2 the first with its Matter
+bridge).
 
 ## Pick the radio
 

@@ -1,14 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.7.2 (2026-12-19)
 
+- zigbee-rs-hub for Linux 0.7.2 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.2` of the hub release `hub-v0.7.2`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.2)).
 - The add-on runs on the host's network (`host_network`) for the hub's
   Matter bridge (UDP 5540, mDNS): the web UI and the API are on the
   host's port 8080, option `port` (the port mapping and its Network
   setting are gone); ingress uses a port the Supervisor assigns
   (`ingress_port: 0`), which the hub listens on as well.
 - Options `matter`, `matter_port`, `matter_interface` for the Matter
-  bridge of the Linux hub (with a hub release that has it, after 0.7.1).
+  bridge of the Linux hub (on by default; `matter: false` leaves it out).
 
 ## 0.5.0 (2026-12-03)
 
