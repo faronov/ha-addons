@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3 (2026-12-22)
+
+- zigbee-rs-hub for Linux 0.7.3 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.3` of the hub release `hub-v0.7.3`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.3)).
+
 ## 0.7.2 (2026-12-19)
 
 - zigbee-rs-hub for Linux 0.7.2 (the image
