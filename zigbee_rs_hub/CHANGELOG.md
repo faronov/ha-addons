@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.4 (2026-12-23)
+
+- zigbee-rs-hub for Linux 0.7.4 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.4` of the hub release `hub-v0.7.4`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.4)).
+  The out-of-memory fix it leads with is about ESP32 hubs, not this add-on.
+
 ## 0.7.3 (2026-12-22)
 
 - zigbee-rs-hub for Linux 0.7.3 (the image
