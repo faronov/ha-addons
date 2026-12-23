@@ -13,9 +13,9 @@ Settings › Add-ons › Add-on store › ⋮ › Repositories, then add
 
 An add-on's version is the version of the hub release whose container
 image it runs (`ghcr.io/faronov/zigbee-rs-hub:<version>`, built by the
-hub's release workflow from the tag `hub-v<version>`): the add-on 0.7.3
+hub's release workflow from the tag `hub-v<version>`): the add-on 0.7.4
 runs the hub release
-[0.7.3](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.3).
+[0.7.4](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.4).
 A new hub release: raise `version` in `zigbee_rs_hub/config.yaml` and add
 its `CHANGELOG.md` entry.
 
