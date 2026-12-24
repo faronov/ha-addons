@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.5 (2026-12-24)
+
+- zigbee-rs-hub for Linux 0.7.5 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.5` of the hub release `hub-v0.7.5`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.5)).
+  A device that leaves the network is removed; network reset and restore are
+  safer. Green Power bindings made with 0.7.4 or older have to be created
+  again.
+
 ## 0.7.4 (2026-12-23)
 
 - zigbee-rs-hub for Linux 0.7.4 (the image
