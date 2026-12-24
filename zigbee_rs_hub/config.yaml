@@ -12,6 +12,9 @@ arch:
 image: ghcr.io/faronov/zigbee-rs-hub
 stage: experimental
 startup: services
+# Seconds until the Supervisor kills the hub at a stop (default 10): it
+# saves its data first, up to 60 s on a slow SD card.
+timeout: 75
 # Every serial port of the host, /dev/serial/by-id/ included.
 uart: true
 # The host's network: the hub's Matter bridge (UDP 5540, mDNS on 5353)
