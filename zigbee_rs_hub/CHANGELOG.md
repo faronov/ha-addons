@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.6 (2026-12-25)
+
+- zigbee-rs-hub for Linux 0.7.6 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.6` of the hub release `hub-v0.7.6`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.6)).
+- The hub saves its data at every stop, also on a slow SD card: it may take up
+  to 60 s, so the Supervisor now waits 75 s (`timeout`) instead of 10 s before
+  it kills the add-on.
+- Green Power switches bound to lights no longer stop working after about 25
+  days.
+
 ## 0.7.5 (2026-12-24)
 
 - zigbee-rs-hub for Linux 0.7.5 (the image

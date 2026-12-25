@@ -2,7 +2,7 @@ name: zigbee-rs hub
 # The image of the zigbee-rs-hub release with this version
 # (ghcr.io/faronov/zigbee-rs-hub:<version>, built by the hub's release
 # workflow on the tag hub-v<version>).
-version: "0.7.5"
+version: "0.7.6"
 slug: zigbee_rs_hub
 description: Zigbee coordinator with its own web UI, the zigbee-rs hub integration's API and a Zigbee2MQTT-compatible MQTT bridge
 url: https://github.com/faronov/ha-addons/tree/main/zigbee_rs_hub
