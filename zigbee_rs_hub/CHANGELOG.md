@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.7 (2026-12-25)
+
+- zigbee-rs-hub for Linux 0.7.7 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.7` of the hub release `hub-v0.7.7`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.7)).
+- Green Power switches and sensors also work with EmberZNet and Z-Stack radios.
+  With Z-Stack, a router with a Green Power proxy has to be near them.
+- IKEA STYRBAR: holding an arrow no longer fires `on`. This needs the device
+  catalog 2026.12.25 or newer; use `arrow_left_hold` and `arrow_right_hold` in
+  automations instead of `recall_scene`.
+
 ## 0.7.6 (2026-12-25)
 
 - zigbee-rs-hub for Linux 0.7.6 (the image
