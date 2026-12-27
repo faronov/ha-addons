@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.8 (2026-12-27)
+
+- zigbee-rs-hub for Linux 0.7.8 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.8` of the hub release `hub-v0.7.8`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.8)).
+- With a zigbee-rs radio, update the radio to NCP 0.1.15, too: it fixes a
+  security fault.
+- Restore, import and a change of the radio say beforehand when devices would
+  lose their link keys, and go on only when you accept it. Make a new backup
+  after the update.
+- "Last seen" is right after a restart. A battery device that had been silent
+  for more than a day can therefore become unavailable about a minute after the
+  start; its next frame brings it back.
+
 ## 0.7.7 (2026-12-25)
 
 - zigbee-rs-hub for Linux 0.7.7 (the image
