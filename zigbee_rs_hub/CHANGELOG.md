@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.9 (2026-12-28)
+
+- zigbee-rs-hub for Linux 0.7.9 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.9` of the hub release `hub-v0.7.9`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.9)).
+- With a zigbee-rs radio, update the radio to NCP 0.1.16, too: after an update,
+  ESP32-H2 radios could hardly hear weak devices.
+- Moving a network from an EmberZNet to a Z-Stack radio: the hub asks first,
+  because devices can lose their link keys. The other way round, from a zigbee-rs
+  to an EmberZNet radio, there is no wrong warning any more.
+- A Zigbee2MQTT file of an EmberZNet radio is refused with the reason. Before,
+  the hub would have started a network that the devices do not know.
+- A request that is too long for the radio is refused at once and says why.
+
 ## 0.7.8 (2026-12-27)
 
 - zigbee-rs-hub for Linux 0.7.8 (the image
