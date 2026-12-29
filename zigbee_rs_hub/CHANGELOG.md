@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.10 (2026-12-29)
+
+- zigbee-rs-hub for Linux 0.7.10 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.10` of the hub release `hub-v0.7.10`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.10)).
+- A Toggle is sent once. When its answer was lost, the hub sent it again and the
+  light went back. Now the command ends with an error: look at the light and
+  press again. Automations that toggle can see that error; On and Off are
+  repeated as before.
+- After a move to another network, the devices of the former one stay in the hub
+  with their names, but it sends them nothing until it hears from them.
+- With a zigbee-rs radio: update this add-on before the radio's coming version
+  0.1.17.
+
 ## 0.7.9 (2026-12-28)
 
 - zigbee-rs-hub for Linux 0.7.9 (the image
