@@ -14,7 +14,7 @@ configuration:
     name: Radio firmware
     description: >-
       auto asks the radio (EmberZNet, zigbee-rs, then TI Z-Stack). ezsp:
-      EmberZNet (Silicon Labs EFR32, EZSP 13 or newer). zrhp: the zigbee-rs
+      EmberZNet (Silicon Labs EFR32, EZSP 8 or newer). zrhp: the zigbee-rs
       NCP. znp: TI Z-Stack 3.x.0 (SONOFF ZBDongle-P on USB, SLZB-06 or
       UZG-01 with Z-Stack on the network; experimental).
   baud:
@@ -56,7 +56,7 @@ configuration:
       integration, Apple Home, Google Home). On unless set to off; pair it
       with the code in the web UI (Settings › Matter). Experimental, test
       certificates: Home Assistant's Matter Server needs its test-net DCL
-      option. Needs a hub with the Matter bridge (after 0.7.1).
+      option.
   matter_port:
     name: Matter port
     description: >-

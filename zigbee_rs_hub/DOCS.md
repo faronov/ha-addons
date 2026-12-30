@@ -25,7 +25,7 @@ adapter on USB or on the network.
 Leave **Radio firmware** on `auto`. Take the serial port that begins with
 `/dev/serial/by-id/`: it stays the same when you plug in other adapters.
 
-Silicon Labs adapters need EmberZNet 7.4 or newer, Texas Instruments adapters
+Silicon Labs adapters need EmberZNet 6.7 or newer, Texas Instruments adapters
 Z-Stack 3.x.0 (experimental).
 
 ## If something does not work
