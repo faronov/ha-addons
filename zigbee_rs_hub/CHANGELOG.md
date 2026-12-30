@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.11 (2026-12-30)
+
+- zigbee-rs-hub for Linux 0.7.11 (the image
+  `ghcr.io/faronov/zigbee-rs-hub:0.7.11` of the hub release `hub-v0.7.11`;
+  [its release notes](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.11)).
+- The SONOFF SNZB-01M gives an action for each kind of press of its four buttons,
+  once the hub has the button's new definition. It fetches that by itself.
+- The new catalog also renames the actions of some other buttons, for example of
+  the SONOFF SNZB-01 and SNZB-01P. Automations on the old names no longer run: see
+  *Before you update* in the release notes.
+- "configure partial" goes away on devices that ignore a reporting setting.
+- With a zigbee-rs radio: update the radio to NCP 0.1.17 after this add-on.
+
 ## 0.7.10 (2026-12-29)
 
 - zigbee-rs-hub for Linux 0.7.10 (the image
