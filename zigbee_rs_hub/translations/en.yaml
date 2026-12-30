@@ -14,7 +14,7 @@ configuration:
     name: Radio firmware
     description: >-
       auto asks the radio (EmberZNet, zigbee-rs, then TI Z-Stack). ezsp:
-      EmberZNet (Silicon Labs EFR32, EZSP 13 or newer). zrhp: the zigbee-rs
+      EmberZNet (Silicon Labs EFR32, EZSP 8 or newer). zrhp: the zigbee-rs
       NCP. znp: TI Z-Stack 3.x.0 (SONOFF ZBDongle-P on USB, SLZB-06 or
       UZG-01 with Z-Stack on the network; experimental).
   baud:
