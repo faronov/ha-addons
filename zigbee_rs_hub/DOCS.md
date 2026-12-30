@@ -9,8 +9,8 @@ adapter on USB or on the network.
 
 1. **Configuration:** choose your adapter (table below) and press **Save**.
 2. **Start** the add-on and turn on **Watchdog**.
-3. Open **Zigbee** in the sidebar. Create a network there, or bring yours from
-   ZHA or Zigbee2MQTT (*Settings › Migrate*) without pairing again.
+3. Open **Zigbee** in the sidebar. Press **Create network**, or bring yours
+   without pairing again: *Settings › Migrate from Zigbee2MQTT or ZHA*.
 4. For your devices in Home Assistant, install the
    [integration](https://github.com/faronov/ha-zigbee-rs-hub) with HACS. Then add
    the hub that *Settings › Devices & services* has found.
