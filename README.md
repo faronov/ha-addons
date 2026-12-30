@@ -7,23 +7,16 @@ Settings › Add-ons › Add-on store › ⋮ › Repositories, then add
 
 | Add-on | |
 |---|---|
-| [zigbee-rs hub](zigbee_rs_hub) | The [zigbee-rs hub](https://github.com/faronov/zigbee-rs-hub) for Linux: a Zigbee coordinator with its web UI, the API of the [zigbee-rs hub integration](https://github.com/faronov/ha-zigbee-rs-hub) and an MQTT bridge, on a USB or a network radio |
+| [zigbee-rs hub](zigbee_rs_hub/DOCS.md) | A Zigbee hub with its own page in the sidebar, for a USB or a network adapter |
 
-## Versions
+It needs a 64-bit Home Assistant (`amd64`, `aarch64`).
 
-An add-on's version is the version of the hub release whose container
-image it runs (`ghcr.io/faronov/zigbee-rs-hub:<version>`, built by the
-hub's release workflow from the tag `hub-v<version>`): the add-on 0.7.11
-runs the hub release
-[0.7.11](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.11).
-A new hub release: raise `version` in `zigbee_rs_hub/config.yaml` and add
-its `CHANGELOG.md` entry.
+[What's new](zigbee_rs_hub/CHANGELOG.md) ·
+[All details](docs/zigbee_rs_hub.md) ·
+[Report a problem](https://github.com/faronov/zigbee-rs-hub/issues)
 
-## Architectures
+**For a new hub release:** raise `version` in `zigbee_rs_hub/config.yaml` (it is
+the hub's version) and add two or three lines to `CHANGELOG.md`: only what a user
+of the add-on notices, then the link to the release.
 
-`amd64` and `aarch64` (Home Assistant dropped 32-bit ARM in 2025.12). The
-image also has `linux/arm/v7` for plain Docker on 32-bit Raspberry Pi OS.
-
-## License
-
-MIT or Apache-2.0, as the hub.
+License: MIT or Apache 2.0.

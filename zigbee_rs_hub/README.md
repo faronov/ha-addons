@@ -2,11 +2,7 @@
 
 ![Supports aarch64][aarch64-shield] ![Supports amd64][amd64-shield]
 
-The [zigbee-rs hub](https://github.com/faronov/zigbee-rs-hub): a Zigbee
-coordinator with its own web UI, the API of the
-[zigbee-rs hub integration](https://github.com/faronov/ha-zigbee-rs-hub)
-and a Zigbee2MQTT-compatible MQTT bridge, on a USB radio (SONOFF
-ZBDongle-E) or a network radio (SLZB-06M).
+A Zigbee hub with its own page in the sidebar, for a USB or a network adapter.
 
 See the Documentation tab.
 
