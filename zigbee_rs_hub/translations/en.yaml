@@ -56,7 +56,7 @@ configuration:
       integration, Apple Home, Google Home). On unless set to off; pair it
       with the code in the web UI (Settings › Matter). Experimental, test
       certificates: Home Assistant's Matter Server needs its test-net DCL
-      option. Needs a hub with the Matter bridge (after 0.7.1).
+      option.
   matter_port:
     name: Matter port
     description: >-

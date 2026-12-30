@@ -26,7 +26,7 @@ It runs the image of the hub release with its version
 | SONOFF ZBDongle-E (EFR32MG21) | its `/dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_…` | `ezsp` (or `auto`) | `xonxoff` |
 | SMLIGHT SLZB-06M, SLZB-06MG24 (EFR32, Ethernet) | Network radio `tcp://192.168.1.30:6638` (the bridge's IP address) | `ezsp` (or `auto`) | — |
 | Other EmberZNet bridges (XZG/ZigStar, ESPHome `stream_server`) | Network radio `tcp://HOST:6638` | `ezsp` | — |
-| A board with the zigbee-rs NCP (EFR32MG24) | its serial port | `zrhp` (or `auto`) | `none` |
+| A board with the zigbee-rs NCP (nRF52840, EFR32MG24, ESP32-H2/C6) | its serial port | `zrhp` (or `auto`) | `none` |
 | SONOFF ZBDongle-P (CC2652P, Z-Stack 3.x.0 coordinator) | its `/dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_…` | `znp` (or `auto`; **experimental**), Reset line `dtr-rts` | `none` |
 | SMLIGHT SLZB-06, -06P7, UZG-01, HamGeek HMG-01 Plus (CC2652P/P7 with Z-Stack firmware) | Network radio `tcp://HOST:6638` | `znp` (or `auto`; **experimental**) | — |
 
@@ -43,15 +43,14 @@ It runs the image of the hub release with its version
   over the network.
 - **Radio firmware** `auto` asks the radio which protocol it speaks
   (nothing is written to it) and remembers the answer. EmberZNet must be
-  7.4 or newer (EZSP 13+): update older firmware with the vendor's flasher
+  6.7 or newer (EZSP 8+): update older firmware with the vendor's flasher
   (for the ZBDongle-E: the SONOFF Dongle Flasher or the Silicon Labs
   firmware from the Home Assistant ZHA documentation). `auto` asks for
   EmberZNet, the zigbee-rs NCP, then TI Z-Stack, and the log names what
   answered (for Z-Stack its version, e.g. `Z-Stack 3.x.0 20250321`). A TI
   stick on USB wants Reset line `dtr-rts` (it resets the stick into its
-  application). The ZNP backend is experimental: it has run on one
-  ZBDongle-P, on USB and behind a TCP bridge; Z-Stack 3.x.0 coordinator
-  firmware only.
+  application). Z-Stack support is experimental and needs
+  Z-Stack 3.x.0 coordinator firmware.
 - **A network radio** runs as on the zigbee-rs hub boards: it reconnects
   by itself, and the hub warns (the web UI's Settings › Diagnostics) when
   the bridge ends every connection at once: another client (Zigbee2MQTT,
@@ -59,7 +58,8 @@ It runs the image of the hub release with its version
 - **A radio with another network** (one Zigbee2MQTT or ZHA formed) does
   not get the hub's records: devices, automations and settings stay as
   they are, read-only, until you restore the hub's network onto it or
-  take its network over (Settings › Migrate in the web UI).
+  take its network over (Settings › Migrate from
+  Zigbee2MQTT or ZHA in the web UI).
 
 ## First start
 
@@ -101,8 +101,7 @@ port of its own, on which the hub listens too.
 
 The hub's Matter bridge puts its Zigbee devices into Matter controllers
 (Home Assistant's Matter integration, Apple Home, Google Home) as
-bridged devices; it is on by default (option `matter`; needs a hub
-release with the bridge, after 0.7.1). It is **experimental** and uses
+bridged devices; it is on by default (option `matter`). It is **experimental** and uses
 test certificates:
 
 1. Home Assistant: Settings › Apps › Matter Server › Configuration, turn
@@ -121,7 +120,7 @@ host's own; the host needs IPv6 on the LAN (link-local is enough).
 
 The hub keeps its network (with its keys), devices and settings in the
 add-on's `/data`, which Home Assistant's backups include. The hub's own
-network backup (web UI: Settings › Backup, or the integration's
+network backup (web UI: Settings › Backup and restore, or the integration's
 `zigbee_rs_hub.backup`) is the one to restore on another hub or radio.
 
 ## Updates
