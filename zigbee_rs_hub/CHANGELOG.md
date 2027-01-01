@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.12 (2027-01-02)
+
+- Devices that report very often, such as Tuya presence sensors, no longer fill
+  the hub's memory
+- EFEKTA Air Freshener: one *Spray* switch. In automations, use it instead of the
+  button or the action.
+- ZiGate: the hub finds its way back after a failed reconnect
+
+[Details](https://github.com/faronov/zigbee-rs-hub/releases/tag/hub-v0.7.12)
+
 ## 0.7.11 (2026-12-30)
 
 - SONOFF SNZB-01M: all four buttons with single, double, triple and long press
